@@ -1,0 +1,155 @@
+send_button:
+  name: Send controller button
+  description: Press, hold, or release a PS5 controller button via Remote Play.
+  target:
+    entity:
+      integration: ha_ps5_remotecontrol
+      domain: remote
+  fields:
+    button:
+      name: Button
+      description: "Button name (cross, circle, square, triangle, dpad_up, dpad_down, dpad_left, dpad_right, ps, options, share, touchpad, l1, r1, l2, r2, l3, r3)."
+      required: true
+      example: "cross"
+      selector:
+        text:
+    action:
+      name: Action
+      default: "tap"
+      selector:
+        select:
+          options:
+            - "tap"
+            - "press"
+            - "release"
+    hold_ms:
+      name: Hold duration (ms)
+      default: 100
+      selector:
+        number:
+          min: 20
+          max: 5000
+          unit_of_measurement: ms
+
+send_text:
+  name: Send text to on-screen keyboard
+  description: Inject a UTF-8 string directly into an open PS5 text input / keyboard without navigating letter by letter.
+  target:
+    entity:
+      integration: ha_ps5_remotecontrol
+      domain: remote
+  fields:
+    text:
+      name: Text
+      required: true
+      example: "http://192.168.1.50/"
+      selector:
+        text:
+    submit:
+      name: Submit / confirm keyboard
+      description: Also confirm and close the on-screen keyboard after setting the text.
+      default: false
+      selector:
+        boolean:
+
+send_sequence:
+  name: Send button/macro sequence
+  description: Execute an ordered list of PS5 buttons, waits, or text inputs.
+  target:
+    entity:
+      integration: ha_ps5_remotecontrol
+      domain: remote
+  fields:
+    steps:
+      name: Steps
+      description: "List of button names, shorthand ('dpad_right*3', 'wait:1000', 'ps:1000', 'text:...', 'submit'), or step objects."
+      required: true
+      example:
+        - "dpad_right*2"
+        - "cross"
+        - "wait:1000"
+      selector:
+        object:
+    hold_ms:
+      name: Default hold duration (ms)
+      default: 100
+      selector:
+        number:
+          min: 20
+          max: 5000
+          unit_of_measurement: ms
+    delay_ms:
+      name: Default delay between steps (ms)
+      default: 250
+      selector:
+        number:
+          min: 0
+          max: 30000
+          unit_of_measurement: ms
+    wake:
+      name: Wake from Rest Mode first
+      default: false
+      selector:
+        boolean:
+
+run_macro:
+  name: Run controller macro script
+  description: Run a multi-line or comma-separated macro script (e.g. 'dpad_right*3, cross, wait:1500, text:http://..., submit').
+  target:
+    entity:
+      integration: ha_ps5_remotecontrol
+      domain: remote
+  fields:
+    script:
+      name: Macro script
+      description: "Steps separated by newline or comma: button[*repeat][:hold_ms], wait:<ms>, text:<string>, submit."
+      example: |
+        dpad_right * 2
+        cross
+        wait: 1000
+        text: http://192.168.1.50/
+        submit
+      selector:
+        text:
+          multiline: true
+    steps:
+      name: Structured steps (optional)
+      selector:
+        object:
+    hold_ms:
+      name: Default hold duration (ms)
+      default: 100
+      selector:
+        number:
+          min: 20
+          max: 5000
+          unit_of_measurement: ms
+    delay_ms:
+      name: Default delay between steps (ms)
+      default: 250
+      selector:
+        number:
+          min: 0
+          max: 30000
+          unit_of_measurement: ms
+    wake:
+      name: Wake from Rest Mode first
+      default: false
+      selector:
+        boolean:
+
+start_stream:
+  name: Start camera & controller stream
+  description: Open the on-demand Remote Play session for the PS5.
+  target:
+    entity:
+      integration: ha_ps5_remotecontrol
+      domain: remote
+
+stop_stream:
+  name: Stop camera & controller stream
+  description: Close the active Remote Play session immediately.
+  target:
+    entity:
+      integration: ha_ps5_remotecontrol
+      domain: remote

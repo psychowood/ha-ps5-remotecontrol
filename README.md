@@ -1,47 +1,63 @@
-# PS5 Remote Play for Home Assistant
+# PS5 Remote Control for Home Assistant
 
-Turn a PlayStation 5 on and off from Home Assistant, and use its power state in automations.
+Control and automate a PlayStation 5 on your local network from Home Assistant: power state, on-demand low-FPS screen streaming, DualSense/controller inputs, on-screen keyboard text injection, macro recording/presets, and a dedicated responsive Lovelace dashboard.
 
-Adds one **power switch** per console:
+This repository is an extended fork of [ha-ps5-remoteplay](https://github.com/iharosi/ha-ps5-remoteplay) with pure-Python Takion streaming, remote controller & keyboard input, macro automation, and a built-in Lovelace card.
 
-| Console | Switch |
-|---|---|
-| Awake | `on` |
-| Rest mode (standby) | `off` |
-| Unplugged or off the network | `unavailable` |
+## Features
 
-Turning the switch on wakes the PS5; turning it off puts it into rest mode. Everything runs on
-your local network through the console's Remote Play interface, using the
-[ps5-remoteplay](https://github.com/iharosi/ps5-remoteplay) library.
+- **Power Switch (`switch`)**:
+  - `on`: Awake
+  - `off`: Rest mode (standby)
+  - `unavailable`: Unplugged or unreachable on the network
+  - Turns on the console from rest mode and puts it cleanly into standby (including while a Remote Play stream is active).
+- **On-Demand Screen Camera (`camera`)**:
+  - Low-FPS (`0.5–10` FPS) JPEG/MJPEG stream at configurable resolution (`360p`, `540p`, `720p`) and idle timeout (`0` = keep connected).
+  - Pure Python (`av` + `pillow`), starts only on demand.
+- **Remote & Quick Controller Buttons (`remote` & `button`)**:
+  - Exposes quick button entities for `PS`, `PS (Long Press)`, `Cross`, `Circle`, `Square`, `Triangle`, `D-Pad`, `Options`, `Share`, `Touchpad`, `L1`, `R1`, `L2`, `R2`, `L3`, and `R3`.
+  - Services on `remote`: `send_button`, `send_text`, `send_sequence`, `run_macro`, `start_stream`, and `stop_stream`.
+- **Direct On-Screen Keyboard Input (`text` & `switch`)**:
+  - Inject UTF-8 strings directly when a PS5 keyboard/input field is open (`Keyboard Text`, `Keyboard Auto-Submit`, and `ha_ps5_remotecontrol.send_text`).
+- **Macro Recorder & Saved Presets**:
+  - Toggle `Record Macro` to capture controller presses (merging consecutive repeats like `dpad_right*2` and preserving long holds like `ps:1000`) mixed with `Keyboard Text` inputs using a standard `250 ms` step delay.
+  - Edit or type sequences in `Macro Script` (supporting `wait:<ms>`, `wake`, `text:...`, `submit`), test with `Run Macro`, and save with `Macro Name` + `Save Macro` to generate persistent `button.<console>_macro_<name>` preset buttons (also editable in **Configure** options).
+- **Built-in Lovelace Card & Sidebar Dashboard**:
+  - Automatically registers `custom:ps5-remote-card` and adds a **PS5 Remote** (`/ps5-remote`) dashboard in the sidebar.
+  - Responsive layout: screen on the left and controller/keyboard/macros on the right on desktop; stacked vertically on mobile screens.
+  - Includes an explicit **Stream** toggle so video streaming never starts automatically when opening the view.
+- **Multilingual**: English default with full Italian (`it`) translation for entities, config/options flow, services, and the Lovelace card.
 
 ## Requirements
 
 - Home Assistant 2026.7 or newer, on the same network (subnet) as the PS5
 - On the PS5: **Settings > System > Remote Play > Enable Remote Play** turned on
-- For waking from rest mode: **Settings > System > Power Saving > Features Available in Rest Mode >
-  Stay Connected to the Internet** and **Enable Turning On PS5 from Network** turned on
-- A fixed IP address for the PS5 (set a DHCP reservation in your router)
-- If you run Home Assistant in Docker, the container needs `network_mode: host`
+- For waking from rest mode: **Settings > System > Power Saving > Features Available in Rest Mode > Stay Connected to the Internet** and **Enable Turning On PS5 from Network** turned on
+- A fixed IP address or resolvable local hostname for the PS5
+- If running Home Assistant in Docker, the container needs `network_mode: host`
 
 ## Installation (HACS)
 
 1. In HACS, open the **⋮** menu > **Custom repositories**
-2. Add `https://github.com/iharosi/ha-ps5-remoteplay` with type **Integration**
-3. Find **PS5 Remote Play** in HACS, download it, and restart Home Assistant
+2. Add `https://github.com/psychowood/ha-ps5-remotecontrol` with type **Integration**
+3. Search for **ha-ps5-remotecontrol** in HACS, download it, and restart Home Assistant
 
-## Setup
+## Setup & Options
 
-Turn the PS5 on fully (not rest mode), then in Home Assistant go to
-**Settings > Devices & services > Add integration > PS5 Remote Play**:
+Turn the PS5 on fully (not rest mode), then in Home Assistant go to **Settings > Devices & services > Add integration > PS5 Remote Control**:
 
-1. Enter the PS5's IP address
-2. Sign in to PlayStation Network through the link shown, and paste the "redirect" address back
-3. On the PS5, open **Settings > System > Remote Play > Link Device** and enter the PIN it shows
+1. Enter the PS5 IP address (or hostname).
+2. Choose an authentication method:
+   - **New pairing**: sign in to PlayStation Network via the provided link and paste the redirect URL (or provide an Offline Account ID in Base64 / 16-char Hex), then enter the 8-digit PIN from **Settings > System > Remote Play > Link Device**.
+   - **Import existing keys**: paste `rp_regist_key` and `rp_key` (from `chiaki-settings.json` in Base64 or Hex) to skip PSN sign-in and PIN linking.
 
-If your PS5 user has a passcode, set it under the integration's **Configure** button; it is needed
-to put the console into standby.
+Under **Configure** (Options), you can set:
+- Optional 4-digit console passcode (if required for standby)
+- Stream resolution (`360p` / `540p` / `720p`), camera FPS (`0.5`–`10`), and idle stream timeout (seconds)
+- Saved macros (`Name = script`, one per line)
 
-## License
+## Acknowledgements & License
 
-AGPL-3.0-only. Protocol implementation based on [playactor](https://github.com/dhleong/playactor)
-and [chiaki](https://git.sr.ht/~thestr4ng3r/chiaki).
+Special thanks to [@iharosi](https://github.com/iharosi) for creating the original [ha-ps5-remoteplay](https://github.com/iharosi/ha-ps5-remoteplay) integration and the [ps5-remoteplay](https://github.com/iharosi/ps5-remoteplay) library on which this project is built.
+
+AGPL-3.0-only. Protocol implementation based on [ps5-remoteplay](https://github.com/iharosi/ps5-remoteplay), [playactor](https://github.com/dhleong/playactor), [chiaki](https://git.sr.ht/~thestr4ng3r/chiaki), and [chiaki-ng](https://github.com/streetpea/chiaki-ng).

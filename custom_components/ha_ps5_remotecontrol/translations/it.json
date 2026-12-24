@@ -1,0 +1,171 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Collega la tua PS5",
+        "description": "Accendi completamente la PS5 (non in modalità riposo) e inserisci il suo indirizzo IP. Assegnale un IP statico nel router così Home Assistant possa trovarla sempre.",
+        "data": {
+          "host": "Indirizzo IP"
+        }
+      },
+      "auth": {
+        "title": "Associa o importa chiavi esistenti",
+        "description": "Scegli uno dei seguenti metodi:\n\n**Opzione A — Nuovo pairing (PSN o Account ID offline):**\n1. [Apri la pagina di accesso PSN]({login_url}), accedi e incolla l'URL di reindirizzamento (`{redirect_prefix}...`), **oppure** incolla il tuo Account ID in Base64 / Hex a 16 caratteri.\n\n**Opzione B — Importa chiavi Chiaki / Remote Play esistenti (nessun PIN richiesto):**\nLascia vuoto l'indirizzo di reindirizzamento e incolla `rp_regist_key` e `rp_key` da `chiaki-settings.json` (Base64 o Hex).",
+        "data": {
+          "redirect_url": "Indirizzo di reindirizzamento",
+          "account_id": "Account ID offline (opzionale, Base64 o Hex)",
+          "regist_key": "RegistKey / rp_regist_key esistente (opzionale, Base64 o Hex)",
+          "rp_key": "RP-Key / rp_key esistente (opzionale, Base64 o Hex)"
+        }
+      },
+      "link": {
+        "title": "Collega Home Assistant alla PS5",
+        "description": "Sulla PS5 apri **Impostazioni > Sistema > Riproduzione remota > Collega dispositivo**. Lascia quella schermata aperta e inserisci il PIN mostrato.",
+        "data": {
+          "pin": "PIN"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Associa nuovamente {name}",
+        "description": "La PS5 non accetta più l'associazione di Home Assistant. Accendi la PS5 e continua per effettuare nuovamente l'accesso e il collegamento."
+      }
+    },
+    "error": {
+      "cannot_connect": "Nessuna PS5 ha risposto a questo indirizzo. Controlla l'indirizzo IP e che la PS5 sia connessa alla rete.",
+      "not_awake": "La PS5 è in modalità riposo. Accendila completamente e riprova.",
+      "missing_auth": "Inserisci un indirizzo di reindirizzamento PSN, un Account ID offline oppure chiavi Chiaki esistenti (regist_key + rp_key).",
+      "invalid_account_id": "L'Account ID deve essere una stringa Base64 valida da 8 byte o un valore Hex da 16 caratteri.",
+      "invalid_regist_key": "La RegistKey deve essere una stringa Base64 Chiaki valida (8 o 16 byte) o Hex da 16/32 caratteri.",
+      "invalid_rp_key": "La RP-Key deve essere una stringa Base64 Chiaki valida (16 byte) o Hex da 32 caratteri.",
+      "invalid_redirect": "Indirizzo non accettato. Ripeti l'accesso e incolla subito l'intero indirizzo di reindirizzamento.",
+      "psn_unreachable": "Impossibile raggiungere PlayStation Network. Riprova tra qualche istante.",
+      "invalid_pin": "La PS5 ha rifiutato il PIN. Controlla il PIN nella schermata Collega dispositivo (cambia a ogni apertura).",
+      "link_not_open": "La PS5 non ha risposto. Apri Impostazioni > Sistema > Riproduzione remota > Collega dispositivo sulla PS5 e riprova.",
+      "registration_failed": "La PS5 ha rifiutato l'associazione. Chiudi e riapri la schermata Collega dispositivo, poi riprova."
+    },
+    "abort": {
+      "already_configured": "Questa PS5 è già configurata.",
+      "reauth_successful": "La PS5 è stata associata di nuovo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni PS5",
+        "description": "Configura il passcode di standby (opzionale, 4 cifre), i parametri dello stream on-demand e le macro salvate.",
+        "data": {
+          "passcode": "Passcode a 4 cifre",
+          "stream_resolution": "Risoluzione stream",
+          "stream_fps": "FPS stream videocamera (0.5-10)",
+          "stream_idle_timeout": "Timeout inattività stream in secondi (0 = resta connesso)",
+          "macros_text": "Macro salvate (Nome = script, una per riga)"
+        }
+      }
+    },
+    "error": {
+      "invalid_passcode": "Il passcode deve essere composto esattamente da 4 cifre.",
+      "invalid_macros": "Ogni riga deve seguire il formato 'Nome = script' con step validi (es. 'Apri Ricerca = dpad_right*2, cross, wait:1000, text:Webkit, submit')."
+    }
+  },
+  "entity": {
+    "button": {
+      "btn_ps": { "name": "PS" },
+      "btn_ps_long": { "name": "PS (Pressione lunga)" },
+      "btn_cross": { "name": "Croce" },
+      "btn_circle": { "name": "Cerchio" },
+      "btn_square": { "name": "Quadrato" },
+      "btn_triangle": { "name": "Triangolo" },
+      "btn_dpad_up": { "name": "D-Pad Su" },
+      "btn_dpad_down": { "name": "D-Pad Giù" },
+      "btn_dpad_left": { "name": "D-Pad Sinistra" },
+      "btn_dpad_right": { "name": "D-Pad Destra" },
+      "btn_options": { "name": "Options" },
+      "btn_share": { "name": "Share" },
+      "btn_touchpad": { "name": "Touchpad" },
+      "btn_l1": { "name": "L1" },
+      "btn_r1": { "name": "R1" },
+      "btn_l2": { "name": "L2" },
+      "btn_r2": { "name": "R2" },
+      "btn_l3": { "name": "L3" },
+      "btn_r3": { "name": "R3" },
+      "run_macro": { "name": "Esegui Macro" },
+      "save_macro": { "name": "Salva Macro" },
+      "saved_macro": { "name": "Macro: {name}" }
+    },
+    "camera": {
+      "screen": { "name": "Schermo" }
+    },
+    "remote": {
+      "controller": { "name": "Controller" }
+    },
+    "switch": {
+      "record_macro": { "name": "Registra Macro" },
+      "keyboard_auto_submit": { "name": "Invio automatico tastiera" }
+    },
+    "text": {
+      "keyboard_text": { "name": "Testo tastiera" },
+      "macro_script": { "name": "Script Macro" },
+      "macro_name": { "name": "Nome Macro" }
+    }
+  },
+  "services": {
+    "send_button": {
+      "name": "Invia tasto controller",
+      "description": "Premi, tieni premuto o rilascia un tasto del controller PS5 tramite Riproduzione remota.",
+      "fields": {
+        "button": {
+          "name": "Tasto",
+          "description": "Nome del tasto (cross, circle, square, triangle, dpad_up, dpad_down, dpad_left, dpad_right, ps, options, share, touchpad, l1, r1, l2, r2, l3, r3)."
+        },
+        "action": { "name": "Azione" },
+        "hold_ms": { "name": "Durata pressione (ms)" }
+      }
+    },
+    "send_text": {
+      "name": "Invia testo alla tastiera su schermo",
+      "description": "Inietta una stringa UTF-8 direttamente in un campo testo / tastiera aperta su PS5 senza navigare lettera per lettera.",
+      "fields": {
+        "text": { "name": "Testo" },
+        "submit": {
+          "name": "Conferma / chiudi tastiera",
+          "description": "Conferma e chiude anche la tastiera su schermo dopo aver impostato il testo."
+        }
+      }
+    },
+    "send_sequence": {
+      "name": "Invia sequenza tasti/macro",
+      "description": "Esegui una lista ordinata di tasti PS5, attese o inserimenti di testo.",
+      "fields": {
+        "steps": {
+          "name": "Passaggi",
+          "description": "Lista di nomi tasti, abbreviazioni ('dpad_right*3', 'wait:1000', 'ps:1000', 'text:...', 'submit') o oggetti step."
+        },
+        "hold_ms": { "name": "Durata pressione predefinita (ms)" },
+        "delay_ms": { "name": "Ritardo predefinito tra passaggi (ms)" },
+        "wake": { "name": "Sveglia prima dalla modalità riposo" }
+      }
+    },
+    "run_macro": {
+      "name": "Esegui script macro controller",
+      "description": "Esegui uno script macro su più righe o separato da virgole (es. 'dpad_right*3, cross, wait:1500, text:Webkit, submit').",
+      "fields": {
+        "script": {
+          "name": "Script macro",
+          "description": "Passaggi separati da a capo o virgola: button[*repeat][:hold_ms], wait:<ms>, text:<stringa>, submit."
+        },
+        "steps": { "name": "Passaggi strutturati (opzionale)" },
+        "hold_ms": { "name": "Durata pressione predefinita (ms)" },
+        "delay_ms": { "name": "Ritardo predefinito tra passaggi (ms)" },
+        "wake": { "name": "Sveglia prima dalla modalità riposo" }
+      }
+    },
+    "start_stream": {
+      "name": "Avvia stream schermo e controller",
+      "description": "Apri la sessione on-demand di Riproduzione remota per la PS5."
+    },
+    "stop_stream": {
+      "name": "Ferma stream schermo e controller",
+      "description": "Chiudi immediatamente la sessione attiva di Riproduzione remota."
+    }
+  }
+}

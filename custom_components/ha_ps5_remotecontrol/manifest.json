@@ -1,0 +1,28 @@
+{
+  "domain": "ha_ps5_remotecontrol",
+  "name": "PS5 Remote Control",
+  "after_dependencies": [
+    "http",
+    "frontend",
+    "lovelace"
+  ],
+  "codeowners": [
+    "@psychowood"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/psychowood/ha-ps5-remotecontrol",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/psychowood/ha-ps5-remotecontrol/issues",
+  "loggers": [
+    "ha_ps5_remotecontrol",
+    "ps5_remoteplay"
+  ],
+  "requirements": [
+    "ps5-remoteplay==0.1.8",
+    "protobuf>=4.21.1",
+    "av>=10.0.0",
+    "pillow>=10.0.0"
+  ],
+  "version": "0.1.15"
+}

@@ -1,2 +1,7 @@
 pytest-homeassistant-custom-component
 ps5-remoteplay==0.1.8
+protobuf>=4.21.1
+av>=10.0.0
+pillow>=10.0.0
+PyTurboJPEG
+

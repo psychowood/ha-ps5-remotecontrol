@@ -11,13 +11,13 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
-from custom_components.ps5_remoteplay.const import CONF_PASSCODE, DOMAIN
+from custom_components.ha_ps5_remotecontrol.const import CONF_PASSCODE, DOMAIN
 
 from .conftest import CREDENTIALS, HOST, make_device, make_entry
 
 ENTITY_ID = "switch.ps5_497"
-COORDINATOR = "custom_components.ps5_remoteplay.coordinator.get_device"
-SWITCH = "custom_components.ps5_remoteplay.switch"
+COORDINATOR = "custom_components.ha_ps5_remotecontrol.coordinator.get_device"
+SWITCH = "custom_components.ha_ps5_remotecontrol.switch"
 
 
 async def _setup(hass: HomeAssistant, status: DeviceStatus, options=None):
@@ -148,3 +148,37 @@ async def test_setup_retries_when_console_unreachable(hass: HomeAssistant) -> No
         await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.SETUP_RETRY
+
+
+async def test_turn_off_uses_active_session_or_retries_80108b10(hass: HomeAssistant, stop_patches) -> None:
+    from unittest.mock import MagicMock
+
+    entry, _, patcher = await _setup(hass, DeviceStatus.AWAKE)
+    stop_patches.append(patcher)
+    mgr = entry.runtime_data.stream_manager
+
+    # Case 1: Active ready session sends STANDBY (0x50) directly without new connection
+    fake_sess = MagicMock()
+    fake_sess.is_ready = True
+    fake_sess.is_stopped = False
+    mgr._session = fake_sess
+    with (
+        patch(f"{SWITCH}.standby", AsyncMock()) as standby_mock,
+        patch("custom_components.ha_ps5_remotecontrol.stream_manager.asyncio.sleep", AsyncMock()),
+    ):
+        await hass.services.async_call("switch", "turn_off", {ATTR_ENTITY_ID: ENTITY_ID}, blocking=True)
+    fake_sess.standby.assert_called_once_with()
+    fake_sess.stop.assert_called_once_with()
+    standby_mock.assert_not_awaited()
+    assert hass.states.get(ENTITY_ID).state == STATE_OFF
+
+    # Case 2: Immediately after stream stop, 80108b10 is retried cleanly
+    standby_retry = AsyncMock(
+        side_effect=[RemotePlayHttpError(403, "80108b10"), RemotePlayHttpError(403, "80108b10"), True]
+    )
+    with (
+        patch(f"{SWITCH}.standby", standby_retry),
+        patch(f"{SWITCH}.asyncio.sleep", AsyncMock()),
+    ):
+        await hass.services.async_call("switch", "turn_off", {ATTR_ENTITY_ID: ENTITY_ID}, blocking=True)
+    assert standby_retry.await_count == 3

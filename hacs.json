@@ -1,5 +1,5 @@
 {
-  "name": "PS5 Remote Play",
+  "name": "ha-ps5-remotecontrol",
   "homeassistant": "2026.7.0",
   "render_readme": true
 }

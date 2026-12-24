@@ -4,7 +4,7 @@ from ps5_remoteplay import Credentials, DeviceInfo, DeviceStatus
 from homeassistant.const import CONF_HOST
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.ps5_remoteplay.const import CONF_CREDENTIALS, DOMAIN
+from custom_components.ha_ps5_remotecontrol.const import CONF_CREDENTIALS, DOMAIN
 
 HOST = "10.12.12.44"
 DEVICE_ID = "78C881A62B63"
