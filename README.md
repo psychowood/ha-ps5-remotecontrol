@@ -28,6 +28,10 @@ This repository is an extended fork of [ha-ps5-remoteplay](https://github.com/ih
   - Includes an explicit **Stream** toggle so video streaming never starts automatically when opening the view.
 - **Multilingual**: English default with full Italian (`it`) translation for entities, config/options flow, services, and the Lovelace card.
 
+## Demo
+
+- [Watch Macro Execution Demo (MP4)](assets/macro_execution_demo.mp4) — mobile Lovelace card view waking the PS5 from Rest Mode, starting the on-demand stream, and running a saved macro preset.
+
 ## Requirements
 
 - Home Assistant 2026.7 or newer, on the same network (subnet) as the PS5
