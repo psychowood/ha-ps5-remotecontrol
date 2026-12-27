@@ -538,8 +538,37 @@ class PS5RemoteCard extends HTMLElement {
           gap: 6px;
         }
         .system-row .ctrl-btn {
-          padding: 7px 4px;
-          font-size: 0.75rem;
+          flex-direction: column;
+          gap: 2px;
+          padding: 6px 3px 5px;
+          font-size: 0.66rem;
+          line-height: 1.1;
+        }
+        .sys-ha-icon {
+          --mdc-icon-size: 16px;
+          width: 16px;
+          height: 16px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+        }
+        .sys-svg {
+          width: 16px;
+          height: 16px;
+          display: block;
+          pointer-events: none;
+        }
+        .sys-label {
+          letter-spacing: 0.01em;
+          pointer-events: none;
+        }
+        .dpad-icon {
+          width: 15px;
+          height: 15px;
+          fill: currentColor;
+          display: block;
+          pointer-events: none;
         }
         .shoulder-row {
           display: grid;
@@ -667,30 +696,63 @@ class PS5RemoteCard extends HTMLElement {
             <div class="panel-box">
               <div class="section-label"><span class="ctrl-section-label">Controller</span></div>
               <div class="system-row">
-                <button class="ctrl-btn" data-btn="ps" data-hold="100">PS</button>
-                <button class="ctrl-btn" data-btn="ps" data-hold="1000">PS 1s</button>
-                <button class="ctrl-btn" data-btn="share">Share</button>
-                <button class="ctrl-btn" data-btn="touchpad">Pad</button>
-                <button class="ctrl-btn" data-btn="options">Opt</button>
+                <button class="ctrl-btn" type="button" data-btn="ps" data-hold="100" title="PS" aria-label="PS">
+                  <ha-icon class="sys-ha-icon" icon="mdi:sony-playstation"></ha-icon>
+                  <span class="sys-label">PS</span>
+                </button>
+                <button class="ctrl-btn" type="button" data-btn="ps" data-hold="1000" title="PS (1s)" aria-label="PS 1s">
+                  <ha-icon class="sys-ha-icon" icon="mdi:sony-playstation"></ha-icon>
+                  <span class="sys-label">PS 1s</span>
+                </button>
+                <button class="ctrl-btn" type="button" data-btn="share" title="Share / Create" aria-label="Share">
+                  <svg class="sys-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                    <line x1="12" y1="17" x2="12" y2="6.5" />
+                    <line x1="8" y1="17.5" x2="5" y2="9.5" />
+                    <line x1="16" y1="17.5" x2="19" y2="9.5" />
+                  </svg>
+                  <span class="sys-label">Share</span>
+                </button>
+                <button class="ctrl-btn" type="button" data-btn="touchpad" title="Touchpad" aria-label="Touchpad">
+                  <svg class="sys-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3.5" y="6.5" width="17" height="11" rx="2.5" />
+                  </svg>
+                  <span class="sys-label">Pad</span>
+                </button>
+                <button class="ctrl-btn" type="button" data-btn="options" title="Options" aria-label="Options">
+                  <svg class="sys-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                    <line x1="5" y1="7.5" x2="19" y2="7.5" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <line x1="5" y1="16.5" x2="19" y2="16.5" />
+                  </svg>
+                  <span class="sys-label">Opt</span>
+                </button>
               </div>
               <div class="shoulder-row">
-                <button class="ctrl-btn" data-btn="l1">L1</button>
-                <button class="ctrl-btn" data-btn="l2">L2</button>
-                <button class="ctrl-btn" data-btn="l3">L3</button>
-                <button class="ctrl-btn" data-btn="r3">R3</button>
-                <button class="ctrl-btn" data-btn="r2">R2</button>
-                <button class="ctrl-btn" data-btn="r1">R1</button>
+                <button class="ctrl-btn" type="button" data-btn="l1">L1</button>
+                <button class="ctrl-btn" type="button" data-btn="l2">L2</button>
+                <button class="ctrl-btn" type="button" data-btn="l3">L3</button>
+                <button class="ctrl-btn" type="button" data-btn="r3">R3</button>
+                <button class="ctrl-btn" type="button" data-btn="r2">R2</button>
+                <button class="ctrl-btn" type="button" data-btn="r1">R1</button>
               </div>
               <div class="pads-row">
                 <div class="pad-grid" aria-label="D-Pad">
                   <span></span>
-                  <button class="ctrl-btn" data-btn="dpad_up">▲</button>
+                  <button class="ctrl-btn" type="button" data-btn="dpad_up" aria-label="D-Pad Up">
+                    <svg class="dpad-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,5.5 18.5,16.5 5.5,16.5" /></svg>
+                  </button>
                   <span></span>
-                  <button class="ctrl-btn" data-btn="dpad_left">◄</button>
+                  <button class="ctrl-btn" type="button" data-btn="dpad_left" aria-label="D-Pad Left">
+                    <svg class="dpad-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5.5,12 16.5,5.5 16.5,18.5" /></svg>
+                  </button>
                   <span class="dpad-center"></span>
-                  <button class="ctrl-btn" data-btn="dpad_right">►</button>
+                  <button class="ctrl-btn" type="button" data-btn="dpad_right" aria-label="D-Pad Right">
+                    <svg class="dpad-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="18.5,12 7.5,5.5 7.5,18.5" /></svg>
+                  </button>
                   <span></span>
-                  <button class="ctrl-btn" data-btn="dpad_down">▼</button>
+                  <button class="ctrl-btn" type="button" data-btn="dpad_down" aria-label="D-Pad Down">
+                    <svg class="dpad-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,18.5 18.5,7.5 5.5,7.5" /></svg>
+                  </button>
                   <span></span>
                 </div>
                 <div class="pad-grid" aria-label="Face Buttons">
