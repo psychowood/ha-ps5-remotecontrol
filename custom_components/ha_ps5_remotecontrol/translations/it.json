@@ -151,7 +151,7 @@
       "fields": {
         "script": {
           "name": "Script macro",
-          "description": "Passaggi separati da a capo o virgola: button[*repeat][:hold_ms], wait:<ms>, text:<stringa>, submit."
+          "description": "Passaggi separati da a capo o virgola: button[*repeat][:hold_ms], wait:ms, text:TESTO, submit."
         },
         "steps": { "name": "Passaggi strutturati (opzionale)" },
         "hold_ms": { "name": "Durata pressione predefinita (ms)" },

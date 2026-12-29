@@ -6,6 +6,9 @@
     "frontend",
     "lovelace"
   ],
+  "categories": [
+    "media_entertainment.gaming"
+  ],
   "codeowners": [
     "@psychowood"
   ],
@@ -21,8 +24,7 @@
   "requirements": [
     "ps5-remoteplay==0.1.8",
     "protobuf>=4.21.1",
-    "av>=10.0.0",
-    "pillow>=10.0.0"
+    "av>=10.0.0"
   ],
   "version": "0.1.16"
 }

@@ -151,7 +151,7 @@
       "fields": {
         "script": {
           "name": "Macro script",
-          "description": "Steps separated by newline or comma: button[*repeat][:hold_ms], wait:<ms>, text:<string>, submit."
+          "description": "Steps separated by newline or comma: button[*repeat][:hold_ms], wait:ms, text:VALUE, submit."
         },
         "steps": { "name": "Structured steps (optional)" },
         "hold_ms": { "name": "Default hold duration (ms)" },

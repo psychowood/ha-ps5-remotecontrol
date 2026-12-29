@@ -102,7 +102,7 @@ run_macro:
   fields:
     script:
       name: Macro script
-      description: "Steps separated by newline or comma: button[*repeat][:hold_ms], wait:<ms>, text:<string>, submit."
+      description: "Steps separated by newline or comma: button[*repeat][:hold_ms], wait:ms, text:VALUE, submit."
       example: |
         dpad_right * 2
         cross
