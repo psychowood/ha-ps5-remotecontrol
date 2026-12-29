@@ -2,7 +2,7 @@
 
 Control and automate a PlayStation 5 on your local network from Home Assistant: power state, on-demand low-FPS screen streaming, DualSense/controller inputs, on-screen keyboard text injection, macro recording/presets, and a dedicated responsive Lovelace dashboard.
 
-This repository is an extended fork of [ha-ps5-remoteplay](https://github.com/iharosi/ha-ps5-remoteplay) with pure-Python Takion streaming, remote controller & keyboard input, macro automation, and a built-in Lovelace card.
+This repository builds on [ha-ps5-remoteplay](https://github.com/iharosi/ha-ps5-remoteplay) with pure-Python Takion streaming, remote controller & keyboard input, macro automation, and a built-in Lovelace card.
 
 ## Features
 
@@ -23,8 +23,8 @@ This repository is an extended fork of [ha-ps5-remoteplay](https://github.com/ih
   - Toggle `Record Macro` to capture controller presses (merging consecutive repeats like `dpad_right*2` and preserving long holds like `ps:1000`) mixed with `Keyboard Text` inputs using a standard `250 ms` step delay.
   - Edit or type sequences in `Macro Script` (supporting `wait:<ms>`, `wake`, `text:...`, `submit`), test with `Run Macro`, and save with `Macro Name` + `Save Macro` to generate persistent `button.<console>_macro_<name>` preset buttons (also editable in **Configure** options).
 - **Built-in Lovelace Card & Sidebar Dashboard**:
-  - Automatically registers `custom:ps5-remote-card` and adds a **PS5 Remote** (`/ps5-remote`) dashboard in the sidebar.
-  - Responsive layout: screen on the left and controller/keyboard/macros on the right on desktop; stacked vertically on mobile screens.
+  - Automatically registers `custom:ps5-remote-card` and adds a **PS5 Remote** (`/ps5-remote`) dashboard in the sidebar (you can also add `type: custom:ps5-remote-card` with `entity: remote.<console>_controller` to any dashboard).
+  - Responsive layout: screen on the left and DualSense controller buttons (`PS`, `PS 1s`, `Share`, `Touchpad`, `Options`, `L1`–`R3`, D-Pad, face buttons), keyboard, and macros on the right on desktop; stacked vertically on mobile screens.
   - Includes an explicit **Stream** toggle so video streaming never starts automatically when opening the view.
 - **Multilingual**: English default with full Italian (`it`) translation for entities, config/options flow, services, and the Lovelace card.
 

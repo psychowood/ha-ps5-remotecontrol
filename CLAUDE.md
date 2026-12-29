@@ -1,60 +1,47 @@
-# ha-ps5-remoteplay
+# ha-ps5-remotecontrol
 
-Home Assistant custom integration, installed through HACS. It creates one power switch per PS5 (wake, standby, status). Domain `ps5_remoteplay`, GitHub `iharosi/ha-ps5-remoteplay`. The protocol work is done by the `ps5-remoteplay` library, pinned exactly in `manifest.json`.
+Home Assistant custom integration (HACS compatible). Domain `ha_ps5_remotecontrol`, GitHub `psychowood/ha-ps5-remotecontrol`, license `AGPL-3.0-only`.
+Originally forked from [ha-ps5-remoteplay](https://github.com/iharosi/ha-ps5-remoteplay) (`@iharosi`).
 
-## Related repos
+## Architecture & Protocol Split
 
-- `~/Sites/other/ps5-remoteplay`: the protocol library. Its CLAUDE.md documents the console's session behaviour; read it before debugging wake or standby failures.
-- `~/Sites/other/playactor`: TypeScript reference implementation.
+- **`ps5-remoteplay`** (pinned in `manifest.json` and `requirements-test.txt`): handles device discovery/polling (`get_device`), PSN OAuth + PIN linking, wake-from-rest-mode, and standby.
+- **`custom_components/ha_ps5_remotecontrol/stream_client/`**: pure-Python Takion/Remote Play session, encryption, protobuf/packet handling, controller feedback events, OSK text injection, and video decoding (`av` + `pillow`, inspired by `chiaki`/`chiaki-ng`/`playactor`).
 
-## Commands
+## Testing & Validation
 
 ```sh
 source .venv/bin/activate
 pytest -q          # uses pytest-homeassistant-custom-component
+node --check custom_components/ha_ps5_remotecontrol/frontend/ps5-remote-card.js
 ```
 
 - Keep the `ps5-remoteplay` pin in `requirements-test.txt` equal to the one in `manifest.json`.
+- GitHub Actions (`.github/workflows/validate.yml`, `permissions: {}`) runs HACS and `hassfest` validation.
 
-## Layout (`custom_components/ps5_remoteplay/`)
+## Layout (`custom_components/ha_ps5_remotecontrol/`)
 
-- `coordinator.py`: status polling and last-known-state handling
-- `switch.py`: the power switch entity
-- `config_flow.py`, `strings.json`, `translations/en.json`: setup UI
-- `const.py`: timing values
-- `brand/`: the user's own outline-controller icons. Black `icon.png`/`icon@2x.png`, white `dark_icon.png`/`dark_icon@2x.png`. The user rejected a blue variant and an earlier design, so don't redesign them.
+- `__init__.py`: integration setup, platform forwarding (`switch`, `camera`, `remote`, `button`, `text`), and frontend registration.
+- `const.py`: domain, config/option keys, button aliases (`BUTTON_ALIASES`), quick button definitions (`QUICK_BUTTONS`), timing constants, and `async_resolve_host` IPv4 resolution.
+- `coordinator.py`: `PS5Coordinator` polling status and sharing `DeviceInfo` + `PS5StreamManager` + macro presets.
+- `config_flow.py`, `strings.json`, `translations/en.json`, `translations/it.json`: setup flow (PSN OAuth / Offline Account ID / Chiaki key import) and options flow (`passcode`, `stream_resolution`, `stream_fps`, `stream_idle_timeout`, `macros`).
+- `stream_manager.py`: manages on-demand Takion streaming lifecycle, JPEG frame rendering, controller button steps, keyboard text, and macro recording/execution.
+- `switch.py`: console power switch (`on`/`off`/`unavailable`), `Record Macro`, and `Keyboard Auto-Submit`.
+- `camera.py`: on-demand MJPEG/JPEG camera (`PS5ScreenCamera`).
+- `remote.py`, `services.yaml`: `remote` entity and services (`send_button`, `send_text`, `send_sequence`, `run_macro`, `start_stream`, `stop_stream`).
+- `button.py`, `text.py`: quick controller buttons, macro preset buttons, `Macro Script`, `Macro Name`, and `Keyboard Text` entities.
+- `lovelace_panel.py`, `frontend/ps5-remote-card.js`: static JS card (`custom:ps5-remote-card`) and auto-generated `/ps5-remote` Lovelace dashboard.
+- `brand/`: outline-controller icons (`icon.png`, `icon@2x.png`, `dark_icon.png`, `dark_icon@2x.png`) carried from upstream.
 
-## Behaviour (timing values chosen by the user)
+## Behaviour Constants (`const.py`)
 
-- Status poll every 3 s (`SCAN_INTERVAL`), for fast pickup when the console is switched on with the controller.
-- The switch keeps its last state for 30 s of silence, then shows `unavailable` (`UNAVAILABLE_AFTER`). The console goes quiet for 10–20 s while changing power state.
-- After a command, the switch shows the requested state for up to 60 s (`PENDING_STATE_SECONDS`).
+- Status poll every 3 s (`SCAN_INTERVAL`, `STATUS_TIMEOUT = 3.0`).
+- Unavailable after 30 s of silence (`UNAVAILABLE_AFTER`).
+- Optimistic pending power state up to 60 s (`PENDING_STATE_SECONDS`).
+- Default stream settings: `540p`, `3` FPS, `120` s idle timeout (`0` keeps connected).
 - Default entity icon: `mdi:sony-playstation`.
 
-## Release routine
+## Version Bump Checklist
 
-1. If a new library version is needed, publish it to PyPI first and confirm `pip install --no-cache-dir ps5-remoteplay==X` works. v0.1.7 once shipped pinning an unpublished library, and Home Assistant failed to load it.
-2. Bump `version` in `manifest.json` (and the library pin in both `manifest.json` and `requirements-test.txt` if it changed), commit and push.
-3. Wait for the Validate workflow (HACS + hassfest) to pass.
-4. Create the GitHub release. The new tag triggers another validation run.
-
-hassfest can also run locally without Docker:
-1. Sparse-clone `home-assistant/core` at the installed HA version and run `git sparse-checkout set script`.
-2. Install `ruff` and `infrared-protocols`.
-3. Run `python -m script.hassfest --action validate --integration-path <path>`.
-
-It caught a URL inside `strings.json` that Home Assistant rejects.
-
-## HACS
-
-- Submitted to the HACS default list on 2026-09-16 as **hacs/default PR #11033**. All checks pass. Review takes months; never request reviewers. The fork `iharosi/default` exists only for that PR and can be deleted once the PR is merged or closed.
-- HACS shows a placeholder instead of our icon. **Nothing to fix on our side.** HACS loads icons from `brands.home-assistant.io/_/{domain}/icon.png`, and the brands repo stopped accepting custom integrations when HA 2026.3 added local `brand/` folders. This is a known, still-open HACS bug (hacs/integration #5171, #5179, #5223, #5402). Home Assistant's own device page shows the icon correctly.
-
-## GitHub Actions security (verified 2026-09-16)
-
-- The default workflow token is read-only, and Actions can't approve PRs.
-- Workflows from first-time contributors' forks need approval.
-- No repository secrets and no `pull_request_target` triggers.
-- `validate.yml` uses `permissions: {}`.
-
-Local environment details (console, network, working preferences) are in `CLAUDE.local.md`, which is not committed.
+- Bump `version` in `custom_components/ha_ps5_remotecontrol/manifest.json`.
+- When modifying `frontend/ps5-remote-card.js`, also bump `CARD_VERSION` in `custom_components/ha_ps5_remotecontrol/lovelace_panel.py` so Home Assistant busts browser/app JS cache (`?v=...`).
