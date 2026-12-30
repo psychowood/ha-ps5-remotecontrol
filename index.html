@@ -12,8 +12,7 @@
   <style>
     :root {
       --bg: #070b14;
-      --bg-elev: #0f172a;
-      --panel: rgba(15, 23, 42, 0.82);
+      --panel: rgba(15, 23, 42, 0.84);
       --panel-soft: rgba(148, 163, 184, 0.08);
       --border: rgba(148, 163, 184, 0.16);
       --text: #f1f5f9;
@@ -28,13 +27,8 @@
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -44,20 +38,17 @@
         radial-gradient(700px 420px at 88% 8%, rgba(56, 189, 248, 0.14), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
     .container {
       width: min(1140px, calc(100% - 32px));
       margin: 0 auto;
     }
 
-    /* Top Nav */
     .topbar {
       position: sticky;
       top: 0;
@@ -81,7 +72,6 @@
       gap: 10px;
       text-decoration: none;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
 
     .brand img {
@@ -103,17 +93,12 @@
       transition: color 0.15s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-links a:hover { color: var(--text); }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
     }
 
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
-    }
-
-    /* Hero */
     .hero {
       padding: 58px 0 36px;
       text-align: center;
@@ -130,7 +115,6 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -149,7 +133,7 @@
     h1 {
       margin: 0 auto 14px;
       max-width: 820px;
-      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
       line-height: 1.12;
       letter-spacing: -0.03em;
     }
@@ -164,7 +148,7 @@
     .hero-sub {
       margin: 0 auto 28px;
       max-width: 680px;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: var(--muted);
     }
 
@@ -188,7 +172,7 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .btn:hover {
@@ -203,18 +187,9 @@
       box-shadow: 0 12px 28px rgba(0, 112, 209, 0.35);
     }
 
-    .btn.primary:hover {
-      filter: brightness(1.08);
-    }
+    section { padding: 42px 0; }
 
-    /* Section Headings */
-    section {
-      padding: 44px 0;
-    }
-
-    .section-head {
-      margin-bottom: 24px;
-    }
+    .section-head { margin-bottom: 22px; }
 
     .section-eyebrow {
       display: inline-block;
@@ -235,10 +210,10 @@
     .section-head p {
       margin: 0;
       color: var(--muted);
-      max-width: 700px;
+      max-width: 720px;
     }
 
-    /* Interactive Card Showcase */
+    /* Interactive Card Mockup */
     .card-showcase {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -246,15 +221,13 @@
       box-shadow: var(--shadow);
       padding: 16px;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.92fr);
       gap: 16px;
       align-items: start;
     }
 
     @media (max-width: 860px) {
-      .card-showcase {
-        grid-template-columns: 1fr;
-      }
+      .card-showcase { grid-template-columns: 1fr; }
     }
 
     .screen-col {
@@ -332,17 +305,8 @@
       transition: transform 0.18s ease;
     }
 
-    .switch-pill.on {
-      background: var(--ps-blue-bright);
-    }
-
-    .switch-pill.on::after {
-      transform: translateX(17px);
-    }
-
-    .switch-pill.rec.on {
-      background: #ef4444;
-    }
+    .switch-pill.on { background: var(--ps-blue-bright); }
+    .switch-pill.on::after { transform: translateX(17px); }
 
     .screen-frame {
       position: relative;
@@ -353,12 +317,16 @@
       border: 1px solid var(--border);
       background:
         radial-gradient(circle at 22% 22%, rgba(0, 112, 209, 0.35), transparent 52%),
-        radial-gradient(circle at 78% 78%, rgba(56, 189, 248, 0.18), transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(56, 189, 248, 0.18), transparent 48%),
         linear-gradient(155deg, #0b1530, #070d1e);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 18px;
+    }
+
+    .screen-frame.off {
+      background: linear-gradient(160deg, #0b1120, #050811);
     }
 
     .ps5-hud-top {
@@ -369,46 +337,66 @@
       color: rgba(226, 232, 240, 0.85);
     }
 
+    .stream-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #bfdbfe;
+    }
+
+    .stream-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .stream-dot.off { background: #64748b; }
+
     .ps5-tiles {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       overflow: hidden;
+      padding: 6px 0;
     }
 
     .ps5-tile {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.68rem;
-      color: var(--muted);
+      font-size: 1.35rem;
+      color: rgba(226, 232, 240, 0.75);
       transition: all 0.15s ease;
       flex-shrink: 0;
     }
 
     .ps5-tile.active {
-      width: 84px;
-      height: 84px;
-      background: linear-gradient(145deg, rgba(0, 112, 209, 0.55), rgba(56, 189, 248, 0.25));
-      border-color: rgba(147, 197, 253, 0.7);
+      width: 82px;
+      height: 82px;
+      background: linear-gradient(145deg, rgba(0, 112, 209, 0.6), rgba(56, 189, 248, 0.28));
+      border-color: rgba(147, 197, 253, 0.8);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(0, 112, 209, 0.35);
+      box-shadow: 0 12px 26px rgba(0, 112, 209, 0.4);
     }
 
-    .sim-log {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #93c5fd;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(59, 130, 246, 0.24);
+    .sim-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -458,9 +446,7 @@
       transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
-    .ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.14); }
 
     .ctrl-btn:active,
     .ctrl-btn.flash {
@@ -556,10 +542,7 @@
     .face-circle { color: var(--red); }
     .face-cross { color: #60a5fa; }
 
-    .input-row {
-      display: flex;
-      gap: 6px;
-    }
+    .input-row { display: flex; gap: 6px; }
 
     .text-input {
       flex: 1;
@@ -579,13 +562,6 @@
       white-space: nowrap;
     }
 
-    .macro-chip {
-      padding: 5px 11px;
-      font-size: 0.76rem;
-      border-radius: 999px;
-      align-self: flex-start;
-    }
-
     /* Demo Video */
     .demo-layout {
       display: grid;
@@ -599,9 +575,7 @@
     }
 
     @media (max-width: 800px) {
-      .demo-layout {
-        grid-template-columns: 1fr;
-      }
+      .demo-layout { grid-template-columns: 1fr; }
     }
 
     .phone-frame {
@@ -652,6 +626,53 @@
       font-weight: 700;
     }
 
+    /* Prose / Jailbreak Use-Case */
+    .story-box {
+      background:
+        linear-gradient(145deg, rgba(0, 112, 209, 0.12), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .story-box p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .story-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 780px) {
+      .story-highlights { grid-template-columns: 1fr; }
+    }
+
+    .story-pill-card {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .story-pill-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .story-pill-card span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
     /* Feature Grid */
     .grid-3 {
       display: grid;
@@ -659,17 +680,8 @@
       gap: 16px;
     }
 
-    @media (max-width: 900px) {
-      .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .grid-3 { grid-template-columns: 1fr; } }
 
     .feature-card {
       background: var(--panel);
@@ -692,16 +704,8 @@
       font-weight: 700;
     }
 
-    .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.02rem;
-    }
-
-    .feature-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .feature-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .feature-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -712,18 +716,13 @@
       color: #e2e8f0;
     }
 
-    /* Setup & Services */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
-    @media (max-width: 820px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .doc-box {
       background: var(--panel);
@@ -732,52 +731,15 @@
       padding: 22px;
     }
 
-    .doc-box h3 {
-      margin: 0 0 10px;
-      font-size: 1.08rem;
-    }
+    .doc-box h3 { margin: 0 0 10px; font-size: 1.08rem; }
 
-    .doc-box ol,
-    .doc-box ul {
+    .doc-box ol {
       margin: 8px 0 0;
       padding-left: 20px;
       color: var(--muted);
       font-size: 0.92rem;
       display: grid;
       gap: 6px;
-    }
-
-    pre {
-      margin: 12px 0 0;
-      padding: 14px;
-      border-radius: 10px;
-      background: #020617;
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: #cbd5e1;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 0.88rem;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     footer {
@@ -792,14 +754,8 @@
       gap: 12px;
     }
 
-    footer a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -810,11 +766,11 @@
         <span>PS5 Remote Control</span>
       </a>
       <nav class="nav-links">
-        <a href="#showcase">Card Preview</a>
-        <a href="#demo">Live Demo</a>
+        <a href="#showcase">Card Mockup</a>
+        <a href="#demo">Video Demo</a>
+        <a href="#jailbreak">Use Case</a>
         <a href="#features">Features</a>
         <a href="#setup">Setup</a>
-        <a href="#services">Services</a>
         <a href="https://github.com/psychowood/ha-ps5-remotecontrol" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -832,27 +788,25 @@
         Control, Stream &amp; Automate Your <span class="gradient-text">PlayStation 5</span> in Home Assistant
       </h1>
       <p class="hero-sub">
-        Wake from Rest Mode, view an on-demand low-FPS screen feed, send DualSense &amp; keyboard inputs,
-        and trigger saved controller macros directly from a responsive built-in Lovelace card.
+        Wake from Rest Mode, check the console screen on demand at low FPS, send DualSense &amp; keyboard inputs,
+        and trigger saved navigation flows from a responsive built-in Lovelace card.
       </p>
       <div class="cta-row">
         <a class="btn primary" href="https://github.com/psychowood/ha-ps5-remotecontrol/releases/tag/v0.2.0" target="_blank" rel="noopener">
           Download v0.2.0
         </a>
-        <a class="btn" href="#demo">Watch Video Demo</a>
+        <a class="btn" href="#demo">Watch 50s Demo</a>
+        <a class="btn" href="#jailbreak">Jailbreak Workflow</a>
         <a class="btn" href="#setup">Install Guide</a>
-        <a class="btn" href="https://github.com/psychowood/ha-ps5-remotecontrol" target="_blank" rel="noopener">
-          View Source
-        </a>
       </div>
     </section>
 
     <section id="showcase">
       <div class="section-head">
         <span class="section-eyebrow">Built-In Lovelace Card</span>
-        <h2>Interactive <code>custom:ps5-remote-card</code> Preview</h2>
+        <h2>Interactive <code>custom:ps5-remote-card</code> Mockup</h2>
         <p>
-          Try clicking the switches, DualSense buttons, or the saved <code>autoloader</code> macro below to preview how the card behaves inside Home Assistant.
+          Visual layout of the responsive Lovelace card: on-demand video stream frame on the left and DualSense controller + keyboard controls on the right.
         </p>
       </div>
 
@@ -876,23 +830,26 @@
             </div>
           </div>
 
-          <div class="screen-frame">
+          <div id="sim-screen" class="screen-frame">
             <div class="ps5-hud-top">
-              <span id="sim-screen-title">PlayStation 5 · Home Screen (540p @ 3 FPS)</span>
-              <span>Takion On-Demand</span>
+              <span class="stream-tag">
+                <span id="sim-dot" class="stream-dot"></span>
+                <span id="sim-stream-label">Stream Mockup · 540p @ 3 FPS</span>
+              </span>
+              <span>On-Demand Feed</span>
             </div>
 
             <div class="ps5-tiles" id="sim-tiles">
-              <div class="ps5-tile active">Settings</div>
-              <div class="ps5-tile">Media</div>
-              <div class="ps5-tile">Browser</div>
-              <div class="ps5-tile">Autoloader</div>
-              <div class="ps5-tile">Payload</div>
+              <div class="ps5-tile active" title="Home">⌂</div>
+              <div class="ps5-tile" title="Games">🎮</div>
+              <div class="ps5-tile" title="Media">▶</div>
+              <div class="ps5-tile" title="Settings">⚙</div>
+              <div class="ps5-tile" title="Network">🌐</div>
             </div>
 
-            <div class="sim-log">
-              <span id="sim-status-text">Ready — tap any DualSense button or run a macro</span>
-              <span style="opacity: 0.7">250 ms step</span>
+            <div class="sim-caption">
+              <span id="sim-status-text">Interactive stream frame preview — toggle Stream or press D-Pad</span>
+              <span>UI Mockup</span>
             </div>
           </div>
         </div>
@@ -901,19 +858,19 @@
           <div class="panel-box">
             <div class="section-label"><span>Controller</span></div>
             <div class="system-row">
-              <button class="ctrl-btn" type="button" data-sim-btn="ps" data-hold="100">
+              <button class="ctrl-btn" type="button" data-sim-btn="PS">
                 <svg class="sys-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M9.5 4.2v14.1l3.1 1V8.6c0-.9.4-1.3 1-.1.6.2.8.8.8 1.7v4.1c2 .9 3.6-.1 3.6-2.7 0-2.7-1-3.9-3.9-5l-4.6-1.4zm-5.4 9.5l-2.1.7c-1 .4-1.5 1.1-1 1.7.5.6 1.7.8 2.9.4l2.9-1v-1.7l-1.9.6c-.7.2-1.3.1-1.4-.2-.1-.3.2-.6.8-.8l1.8-.6v-1.6l-2 .5zm14.9.1l-4 1.3v1.6l2.5-.8c.8-.3 1.4-.1 1.5.2.1.4-.3.7-1.1 1l-2.9 1v1.7l4.8-1.6c1.5-.5 2.2-1.4 1.7-2.4-.4-.9-1.4-1.3-2.5-1z" />
                 </svg>
                 <span>PS</span>
               </button>
-              <button class="ctrl-btn" type="button" data-sim-btn="ps:1000" data-hold="1000">
+              <button class="ctrl-btn" type="button" data-sim-btn="PS 1s">
                 <svg class="sys-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M9.5 4.2v14.1l3.1 1V8.6c0-.9.4-1.3 1-.1.6.2.8.8.8 1.7v4.1c2 .9 3.6-.1 3.6-2.7 0-2.7-1-3.9-3.9-5l-4.6-1.4zm-5.4 9.5l-2.1.7c-1 .4-1.5 1.1-1 1.7.5.6 1.7.8 2.9.4l2.9-1v-1.7l-1.9.6c-.7.2-1.3.1-1.4-.2-.1-.3.2-.6.8-.8l1.8-.6v-1.6l-2 .5zm14.9.1l-4 1.3v1.6l2.5-.8c.8-.3 1.4-.1 1.5.2.1.4-.3.7-1.1 1l-2.9 1v1.7l4.8-1.6c1.5-.5 2.2-1.4 1.7-2.4-.4-.9-1.4-1.3-2.5-1z" />
                 </svg>
                 <span>PS 1s</span>
               </button>
-              <button class="ctrl-btn" type="button" data-sim-btn="share">
+              <button class="ctrl-btn" type="button" data-sim-btn="Share">
                 <svg class="sys-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
                   <line x1="12" y1="17" x2="12" y2="6.5" />
                   <line x1="8" y1="17.5" x2="5" y2="9.5" />
@@ -921,13 +878,13 @@
                 </svg>
                 <span>Share</span>
               </button>
-              <button class="ctrl-btn" type="button" data-sim-btn="touchpad">
+              <button class="ctrl-btn" type="button" data-sim-btn="Touchpad">
                 <svg class="sys-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="3.5" y="6.5" width="17" height="11" rx="2.5" />
                 </svg>
                 <span>Pad</span>
               </button>
-              <button class="ctrl-btn" type="button" data-sim-btn="options">
+              <button class="ctrl-btn" type="button" data-sim-btn="Options">
                 <svg class="sys-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
                   <line x1="5" y1="7.5" x2="19" y2="7.5" />
                   <line x1="5" y1="12" x2="19" y2="12" />
@@ -938,12 +895,12 @@
             </div>
 
             <div class="shoulder-row">
-              <button class="ctrl-btn" type="button" data-sim-btn="l1">L1</button>
-              <button class="ctrl-btn" type="button" data-sim-btn="l2">L2</button>
-              <button class="ctrl-btn" type="button" data-sim-btn="l3">L3</button>
-              <button class="ctrl-btn" type="button" data-sim-btn="r3">R3</button>
-              <button class="ctrl-btn" type="button" data-sim-btn="r2">R2</button>
-              <button class="ctrl-btn" type="button" data-sim-btn="r1">R1</button>
+              <button class="ctrl-btn" type="button" data-sim-btn="L1">L1</button>
+              <button class="ctrl-btn" type="button" data-sim-btn="L2">L2</button>
+              <button class="ctrl-btn" type="button" data-sim-btn="L3">L3</button>
+              <button class="ctrl-btn" type="button" data-sim-btn="R3">R3</button>
+              <button class="ctrl-btn" type="button" data-sim-btn="R2">R2</button>
+              <button class="ctrl-btn" type="button" data-sim-btn="R1">R1</button>
             </div>
 
             <div class="pads-row">
@@ -969,13 +926,13 @@
 
               <div class="pad-grid">
                 <span></span>
-                <button class="ctrl-btn face-btn face-triangle" type="button" data-sim-btn="triangle">△</button>
+                <button class="ctrl-btn face-btn face-triangle" type="button" data-sim-btn="Triangle">△</button>
                 <span></span>
-                <button class="ctrl-btn face-btn face-square" type="button" data-sim-btn="square">□</button>
+                <button class="ctrl-btn face-btn face-square" type="button" data-sim-btn="Square">□</button>
                 <span></span>
-                <button class="ctrl-btn face-btn face-circle" type="button" data-sim-btn="circle">○</button>
+                <button class="ctrl-btn face-btn face-circle" type="button" data-sim-btn="Circle">○</button>
                 <span></span>
-                <button class="ctrl-btn face-btn face-cross" type="button" data-sim-btn="cross">✕</button>
+                <button class="ctrl-btn face-btn face-cross" type="button" data-sim-btn="Cross">✕</button>
                 <span></span>
               </div>
             </div>
@@ -991,21 +948,6 @@
               <button id="sim-kbd-send" class="ctrl-btn primary mini-btn" type="button">Send</button>
             </div>
           </div>
-
-          <div class="panel-box">
-            <div class="section-label">
-              <span>Macros</span>
-              <label class="toggle-item" style="text-transform: none;">
-                <span>Record</span>
-                <button id="sim-rec" class="switch-pill rec" type="button" aria-label="Record Macro"></button>
-              </label>
-            </div>
-            <div class="input-row">
-              <input id="sim-macro" class="text-input" type="text" value="dpad_right*2, cross, wait:1000" />
-              <button id="sim-macro-run" class="ctrl-btn primary mini-btn" type="button">Run</button>
-            </div>
-            <button id="sim-chip-autoloader" class="ctrl-btn macro-chip" type="button">autoloader</button>
-          </div>
         </div>
       </div>
     </section>
@@ -1013,9 +955,9 @@
     <section id="demo">
       <div class="section-head">
         <span class="section-eyebrow">Real Hardware Capture</span>
-        <h2>Mobile Macro Execution Demo</h2>
+        <h2>Mobile Remote Wake &amp; Macro Demo (50s)</h2>
         <p>
-          End-to-end recording from the Home Assistant mobile app: waking a PS5 from Rest Mode, starting the on-demand stream, and triggering a saved macro preset.
+          Recorded directly from the Home Assistant mobile app with step-by-step captions showing Rest Mode wake, on-demand video streaming, and automated menu launch.
         </p>
       </div>
 
@@ -1028,25 +970,52 @@
         </div>
 
         <div>
-          <h3 style="margin-top: 0;">What happens in the video</h3>
+          <h3 style="margin-top: 0;">Step-by-step timeline</h3>
           <ol class="step-list">
             <li>
               <span class="step-num">1</span>
-              <span><strong>Wake from Rest Mode:</strong> Tapping <em>Wake PS5</em> boots the console over the local network using <code>ps5-remoteplay</code>.</span>
+              <span><strong>Wake from Rest Mode:</strong> Tapping <em>Wake PS5</em> boots the console over the local network while macros stay disabled until the PS5 finishes waking up.</span>
             </li>
             <li>
               <span class="step-num">2</span>
-              <span><strong>On-Demand Stream:</strong> Enabling the <strong>Stream</strong> switch starts the pure-Python Takion JPEG/MJPEG session only when needed.</span>
+              <span><strong>On-Demand Video Stream:</strong> Once the console reports <code>Awake</code>, enabling the <strong>Stream</strong> toggle starts the Takion JPEG/MJPEG feed directly inside the card.</span>
             </li>
             <li>
               <span class="step-num">3</span>
-              <span><strong>One-Tap Macro Execution:</strong> Pressing the saved <code>autoloader</code> chip runs the recorded D-pad + confirmation + timing steps automatically.</span>
-            </li>
-            <li>
-              <span class="step-num">4</span>
-              <span><strong>Clean Standby:</strong> Powering off ends the active Remote Play stream cleanly before sending standby.</span>
+              <span><strong>One-Tap Macro Execution:</strong> Triggering the saved preset navigates the PS5 dashboard and launches the target WebKit Autoloader flow automatically.</span>
             </li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="jailbreak">
+      <div class="section-head">
+        <span class="section-eyebrow">Primary Use Case</span>
+        <h2>Why Use This on a Jailbroken PS5</h2>
+      </div>
+
+      <div class="story-box">
+        <p>
+          On a jailbroken PlayStation 5, remote management tools—such as FTP daemons, payload loaders, homebrew managers, or Home Assistant companion bridges—are only available <strong>after</strong> the exploit/autoloader has run following a boot or wake cycle. Until that happens, network automation stops at the Home screen, normally forcing you to turn on the TV and grab a physical DualSense controller.
+        </p>
+        <p>
+          <strong>PS5 Remote Control</strong> closes that gap completely inside Home Assistant. You can wake the console from Rest Mode, turn on the low-FPS screen feed only when you want visual confirmation, and replay a recorded controller + keyboard sequence in one tap (or from an automation). As soon as the autoloader completes, your jailbreak environment and downstream remote tools come online automatically—turning the rest of your console workflow into genuine hands-free automation.
+        </p>
+
+        <div class="story-highlights">
+          <div class="story-pill-card">
+            <strong>1. Wake Headless</strong>
+            <span>Boot the PS5 from Rest Mode remotely with no TV or physical DualSense needed.</span>
+          </div>
+          <div class="story-pill-card">
+            <strong>2. Trigger Autoloader</strong>
+            <span>Run a saved menu macro (or guide yourself live via the low-FPS stream) to launch the exploit.</span>
+          </div>
+          <div class="story-pill-card">
+            <strong>3. Unlock Downstream Tools</strong>
+            <span>Once jailbroken, FTP, payload managers, and remote HA bridges become reachable automatically.</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1054,7 +1023,7 @@
     <section id="features">
       <div class="section-head">
         <span class="section-eyebrow">Capabilities</span>
-        <h2>Everything Needed for Console Automation</h2>
+        <h2>Everything Built In</h2>
       </div>
 
       <div class="grid-3">
@@ -1071,7 +1040,7 @@
         <article class="feature-card">
           <div class="feature-icon">🎮</div>
           <h3>DualSense Entities &amp; Remote</h3>
-          <p>Quick buttons for <code>PS</code>, <code>PS 1s</code>, <code>D-Pad</code>, <code>Cross</code>, <code>Circle</code>, <code>Square</code>, <code>Triangle</code>, <code>L1–R3</code>, <code>Share</code>, <code>Touchpad</code>, and <code>Options</code>.</p>
+          <p>Quick buttons for <code>PS</code>, <code>PS 1s</code>, <code>D-Pad</code>, face buttons, <code>L1–R3</code>, <code>Share</code>, <code>Touchpad</code>, and <code>Options</code>, plus HA services.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon">⌨</div>
@@ -1081,7 +1050,7 @@
         <article class="feature-card">
           <div class="feature-icon">⚡</div>
           <h3>Macro Recorder &amp; Presets</h3>
-          <p>Record presses (merged repeats like <code>dpad_right*2</code>, holds like <code>ps:1000</code>), insert <code>wait:1000</code> or <code>wake</code>, and save persistent <code>button</code> presets.</p>
+          <p>Record controller presses and text inputs directly from the UI and save them as one-tap preset buttons on the card.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon">🌐</div>
@@ -1120,53 +1089,6 @@
       </div>
     </section>
 
-    <section id="services">
-      <div class="section-head">
-        <span class="section-eyebrow">Automation Reference</span>
-        <h2>Services &amp; Macro Script Syntax</h2>
-      </div>
-
-      <div class="grid-2">
-        <div class="doc-box">
-          <h3>Available Services (<code>remote</code>)</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>ha_ps5_remotecontrol.send_button</code></td><td>Tap, press, release, or repeat any DualSense button</td></tr>
-              <tr><td><code>ha_ps5_remotecontrol.send_text</code></td><td>Inject UTF-8 string into open PS5 OSK (+ optional submit)</td></tr>
-              <tr><td><code>ha_ps5_remotecontrol.send_sequence</code></td><td>Execute structured list of button/wait/text steps</td></tr>
-              <tr><td><code>ha_ps5_remotecontrol.run_macro</code></td><td>Run comma- or newline-separated macro script</td></tr>
-              <tr><td><code>ha_ps5_remotecontrol.start_stream</code></td><td>Start on-demand Takion camera stream</td></tr>
-              <tr><td><code>ha_ps5_remotecontrol.stop_stream</code></td><td>Stop active Takion stream immediately</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="doc-box">
-          <h3>Example Automation Macro</h3>
-          <pre>action: ha_ps5_remotecontrol.run_macro
-target:
-  entity_id: remote.my_ps5_controller
-data:
-  wake: true
-  delay_ms: 250
-  script: |
-    ps:1000
-    wait:1000
-    dpad_right*3
-    cross
-    wait:1500
-    text: http://192.168.1.50/
-    submit</pre>
-        </div>
-      </div>
-    </section>
-
     <footer>
       <div>
         <strong>PS5 Remote Control</strong> · Licensed under <code>AGPL-3.0-only</code> · Built on
@@ -1187,58 +1109,52 @@ data:
     (function () {
       const powerBtn = document.getElementById("sim-power");
       const streamBtn = document.getElementById("sim-stream");
-      const recBtn = document.getElementById("sim-rec");
       const badge = document.getElementById("sim-badge");
-      const screenTitle = document.getElementById("sim-screen-title");
+      const screenFrame = document.getElementById("sim-screen");
+      const simDot = document.getElementById("sim-dot");
+      const streamLabel = document.getElementById("sim-stream-label");
       const statusText = document.getElementById("sim-status-text");
-      const macroInput = document.getElementById("sim-macro");
       const kbdInput = document.getElementById("sim-kbd");
       const tiles = Array.from(document.querySelectorAll("#sim-tiles .ps5-tile"));
 
       let awake = true;
       let streaming = true;
-      let recording = false;
       let tileIdx = 0;
 
       function syncUi() {
         powerBtn.classList.toggle("on", awake);
         streamBtn.classList.toggle("on", awake && streaming);
-        recBtn.classList.toggle("on", recording);
         badge.classList.toggle("standby", !awake);
+        screenFrame.classList.toggle("off", !awake || !streaming);
+        simDot.classList.toggle("off", !awake || !streaming);
+
         if (!awake) {
           badge.textContent = "Standby";
-          screenTitle.textContent = "PS5 is in Rest Mode (stream stopped)";
+          streamLabel.textContent = "PS5 in Rest Mode";
         } else if (streaming) {
           badge.textContent = "Streaming";
-          screenTitle.textContent = "PlayStation 5 · Home Screen (540p @ 3 FPS)";
+          streamLabel.textContent = "Stream Mockup · 540p @ 3 FPS";
         } else {
           badge.textContent = "Awake";
-          screenTitle.textContent = "Stream paused — toggle Stream when needed";
+          streamLabel.textContent = "Stream stopped (on demand)";
         }
-        tiles.forEach((t, i) => t.classList.toggle("active", awake && i === tileIdx));
+        tiles.forEach((t, i) => t.classList.toggle("active", awake && streaming && i === tileIdx));
       }
 
       powerBtn.addEventListener("click", () => {
         awake = !awake;
         if (!awake) streaming = false;
-        statusText.textContent = awake ? "switch.turn_on -> Wake packet sent" : "switch.turn_off -> Clean standby";
+        statusText.textContent = awake ? "Power ON -> Console awake" : "Power OFF -> Console in Rest Mode";
         syncUi();
       });
 
       streamBtn.addEventListener("click", () => {
         if (!awake) {
-          statusText.textContent = "Wake PS5 first to start streaming";
+          statusText.textContent = "Wake the PS5 first to start streaming";
           return;
         }
         streaming = !streaming;
-        statusText.textContent = streaming ? "remote.start_stream -> Takion connected" : "remote.stop_stream -> Session closed";
-        syncUi();
-      });
-
-      recBtn.addEventListener("click", () => {
-        recording = !recording;
-        if (recording) macroInput.value = "";
-        statusText.textContent = recording ? "Recording controller steps..." : "Recording stopped";
+        statusText.textContent = streaming ? "Stream enabled -> Takion feed active" : "Stream stopped -> Zero background load";
         syncUi();
       });
 
@@ -1253,10 +1169,7 @@ data:
           if (name === "dpad_left") tileIdx = (tileIdx - 1 + tiles.length) % tiles.length;
           btn.classList.add("flash");
           setTimeout(() => btn.classList.remove("flash"), 140);
-          statusText.textContent = "send_button: " + name + " -> " + tiles[tileIdx].textContent;
-          if (recording) {
-            macroInput.value = macroInput.value ? macroInput.value + ", " + name : name;
-          }
+          statusText.textContent = "Pressed " + name;
           syncUi();
         });
       });
@@ -1264,23 +1177,8 @@ data:
       document.getElementById("sim-kbd-send").addEventListener("click", () => {
         const val = kbdInput.value.trim();
         if (!val) return;
-        statusText.textContent = "send_text: \"" + val + "\" (submit: true)";
-        if (recording) {
-          macroInput.value = macroInput.value ? macroInput.value + ", text:" + val : "text:" + val;
-        }
+        statusText.textContent = "Keyboard sent: \"" + val + "\"";
         kbdInput.value = "";
-      });
-
-      document.getElementById("sim-macro-run").addEventListener("click", () => {
-        statusText.textContent = "run_macro: " + (macroInput.value || "(empty)");
-      });
-
-      document.getElementById("sim-chip-autoloader").addEventListener("click", () => {
-        awake = true;
-        streaming = true;
-        tileIdx = 3;
-        statusText.textContent = "button.my_ps5_macro_autoloader -> Executing sequence";
-        syncUi();
       });
 
       syncUi();
