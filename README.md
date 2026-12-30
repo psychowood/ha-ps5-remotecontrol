@@ -60,6 +60,12 @@ Under **Configure** (Options), you can set:
 - Stream resolution (`360p` / `540p` / `720p`), camera FPS (`0.5`–`10`), and idle stream timeout (seconds)
 - Saved macros (`Name = script`, one per line)
 
+## Limitations & Scope
+
+- **Designed for automation, not remote gaming**: Analog sticks and progressive trigger axes are intentionally not mapped, as the goal is UI navigation, text input, and launching workflows (such as starting a jailbreak/autoloader after boot so downstream remote tools like PS5LM / payload managers can run).
+- **Waking from full shutdown or crash**: Network wake (`ps5-remoteplay`) and HDMI-CEC only work when the PS5 is in **Rest Mode**. If the console is completely powered off or frozen after a crash, pair Home Assistant with a physical button pusher (such as a **SwitchBot Bot** on the Power button, which also supports long-press force shutdown) or an ESP32/Bluetooth MAC-spoofing wake mod (e.g. `pywakepsx-on-bt`) for cold boots after normal shutdowns.
+- **PS4 untested**: Targets PS5 only; while parts of the protocol might work on PS4, it has not been tested.
+
 ## Acknowledgements & License
 
 Special thanks to [@iharosi](https://github.com/iharosi) for creating the original [ha-ps5-remoteplay](https://github.com/iharosi/ha-ps5-remoteplay) integration and the [ps5-remoteplay](https://github.com/iharosi/ps5-remoteplay) library on which this project is built.
