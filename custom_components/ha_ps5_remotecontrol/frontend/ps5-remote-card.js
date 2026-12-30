@@ -570,6 +570,17 @@ class PS5RemoteCard extends HTMLElement {
           display: block;
           pointer-events: none;
         }
+        .face-icon {
+          width: 18px;
+          height: 18px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2.2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          display: block;
+          pointer-events: none;
+        }
         .shoulder-row {
           display: grid;
           grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -757,13 +768,21 @@ class PS5RemoteCard extends HTMLElement {
                 </div>
                 <div class="pad-grid" aria-label="Face Buttons">
                   <span></span>
-                  <button class="ctrl-btn face-btn face-triangle" data-btn="triangle">△</button>
+                  <button class="ctrl-btn face-btn face-triangle" type="button" data-btn="triangle" aria-label="Triangle">
+                    <svg class="face-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,5.5 18.8,17.5 5.2,17.5" /></svg>
+                  </button>
                   <span></span>
-                  <button class="ctrl-btn face-btn face-square" data-btn="square">□</button>
+                  <button class="ctrl-btn face-btn face-square" type="button" data-btn="square" aria-label="Square">
+                    <svg class="face-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.4" /></svg>
+                  </button>
                   <span></span>
-                  <button class="ctrl-btn face-btn face-circle" data-btn="circle">○</button>
+                  <button class="ctrl-btn face-btn face-circle" type="button" data-btn="circle" aria-label="Circle">
+                    <svg class="face-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.3" /></svg>
+                  </button>
                   <span></span>
-                  <button class="ctrl-btn face-btn face-cross" data-btn="cross">✕</button>
+                  <button class="ctrl-btn face-btn face-cross" type="button" data-btn="cross" aria-label="Cross">
+                    <svg class="face-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="6.5" y1="6.5" x2="17.5" y2="17.5" /><line x1="17.5" y1="6.5" x2="6.5" y2="17.5" /></svg>
+                  </button>
                   <span></span>
                 </div>
               </div>
