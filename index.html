@@ -903,9 +903,41 @@
       color: var(--muted);
       font-size: 0.88rem;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-row {
+      display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+    }
+
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .gc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      color: rgba(148, 163, 184, 0.78);
     }
 
     footer a { color: #93c5fd; text-decoration: none; }
@@ -1332,17 +1364,26 @@
     </section>
 
     <footer>
-      <div>
-        <strong>PS5 Remote Control</strong> · Licensed under <code>AGPL-3.0-only</code> · Built on
-        <a href="https://github.com/iharosi/ha-ps5-remoteplay" target="_blank" rel="noopener">ha-ps5-remoteplay</a>,
-        <a href="https://github.com/iharosi/ps5-remoteplay" target="_blank" rel="noopener">ps5-remoteplay</a>,
-        <a href="https://github.com/dhleong/playactor" target="_blank" rel="noopener">playactor</a>,
-        and <a href="https://github.com/streetpea/chiaki-ng" target="_blank" rel="noopener">chiaki-ng</a>.
+      <div class="footer-row">
+        <div>
+          <strong>PS5 Remote Control</strong> · Licensed under <code>AGPL-3.0-only</code> · Built on
+          <a href="https://github.com/iharosi/ha-ps5-remoteplay" target="_blank" rel="noopener">ha-ps5-remoteplay</a>,
+          <a href="https://github.com/iharosi/ps5-remoteplay" target="_blank" rel="noopener">ps5-remoteplay</a>,
+          <a href="https://github.com/dhleong/playactor" target="_blank" rel="noopener">playactor</a>,
+          and <a href="https://github.com/streetpea/chiaki-ng" target="_blank" rel="noopener">chiaki-ng</a>.
+        </div>
+        <div class="footer-right">
+          <a href="https://github.com/psychowood/ha-ps5-remotecontrol" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://github.com/psychowood/ha-ps5-remotecontrol/releases" target="_blank" rel="noopener">Releases</a> ·
+          <a href="https://github.com/psychowood/ha-ps5-remotecontrol/issues" target="_blank" rel="noopener">Issues</a>
+          <span class="gc-badge" title="Anonymous page visits via GoatCounter">
+            <span aria-hidden="true">👁</span>
+            <span id="gc-count">—</span> views
+          </span>
+        </div>
       </div>
-      <div>
-        <a href="https://github.com/psychowood/ha-ps5-remotecontrol" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://github.com/psychowood/ha-ps5-remotecontrol/releases" target="_blank" rel="noopener">Releases</a> ·
-        <a href="https://github.com/psychowood/ha-ps5-remotecontrol/issues" target="_blank" rel="noopener">Issues</a>
+      <div class="footer-disclaimer">
+        Privacy notice: this site uses <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> for anonymous, cookieless visit statistics—no cookies, no <code>localStorage</code>, no stored IP addresses, and no cross-site tracking.
       </div>
     </footer>
   </main>
@@ -1540,7 +1581,26 @@
       });
 
       syncUi();
+
+      const gcCountEl = document.getElementById("gc-count");
+      const loadCounter = () => {
+        const rawPath = (window.goatcounter && window.goatcounter.get_data && window.goatcounter.get_data()?.p) || location.pathname || "/";
+        const endpoints = [
+          "https://psychowood.goatcounter.com/counter/" + encodeURIComponent(rawPath) + ".json",
+          "https://psychowood.goatcounter.com/counter/TOTAL.json"
+        ];
+        fetch(endpoints[0])
+          .then((r) => (r.ok ? r.json() : fetch(endpoints[1]).then((r2) => (r2.ok ? r2.json() : null))))
+          .then((data) => {
+            if (data && data.count && gcCountEl) {
+              gcCountEl.textContent = data.count;
+            }
+          })
+          .catch(() => {});
+      };
+      setTimeout(loadCounter, 700);
     })();
   </script>
+  <script data-goatcounter="https://psychowood.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
